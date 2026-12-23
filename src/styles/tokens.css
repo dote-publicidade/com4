@@ -1,0 +1,101 @@
+/* ==========================================================================
+   COM4 Data Center — Design System Tokens & Motion Engineering
+   Sources:
+   - COM4 Design System (tokens.css + Fundação de Marca)
+   - Emil Kowalski Design Engineering principles (emilkowalski/skills)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Goldplay Alt";
+  src: url("/com4/assets/fonts/GoldplayAlt-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goldplay Alt";
+  src: url("/com4/assets/fonts/GoldplayAlt-SemiBold.otf") format("opentype");
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand Palette (Approved COM4 Digital Palette) */
+  --brand-orange: #fe7200;
+  --brand-amber: #ffa90e;
+  --brand-orange-muted: rgba(254, 114, 0, 0.14);
+  --brand-orange-border: rgba(254, 114, 0, 0.34);
+  --brand-gradient: linear-gradient(105deg, var(--brand-orange), var(--brand-amber));
+
+  /* Neutral Surfaces — Strict Architectural Polarity */
+  --surface-paper: #fafaf9;
+  --surface-white: #ffffff;
+  --surface-light: #f4f4f2;
+  --surface-light-elevated: #ecece8;
+
+  --surface-dark: #0b0b0a;
+  --surface-panel: #141413;
+  --surface-panel-elevated: #1c1c1a;
+
+  /* Ink & Hierarchy */
+  --ink-dark: #141413;
+  --ink-dark-secondary: #4a4a46;
+  --ink-dark-muted: #70706a;
+
+  --ink-light: #ffffff;
+  --ink-light-secondary: #cfcfca;
+  --ink-light-muted: #8f8f88;
+
+  /* Hairlines & Layered Shadows (Emil Kowalski: soft semi-transparent borders & rings) */
+  --hairline-light: rgba(20, 20, 19, 0.09);
+  --hairline-light-strong: rgba(20, 20, 19, 0.16);
+  --hairline-dark: rgba(255, 255, 255, 0.09);
+  --hairline-dark-strong: rgba(255, 255, 255, 0.18);
+
+  --shadow-card-light:
+    0 0 0 1px rgba(20, 20, 19, 0.06),
+    0 1px 2px rgba(20, 20, 19, 0.04),
+    0 10px 28px -12px rgba(20, 20, 19, 0.08);
+  --shadow-card-light-hover:
+    0 0 0 1px rgba(20, 20, 19, 0.11),
+    0 4px 12px rgba(20, 20, 19, 0.06),
+    0 20px 44px -16px rgba(20, 20, 19, 0.12);
+  --shadow-card-dark:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 14px 40px -16px rgba(0, 0, 0, 0.72);
+  --shadow-floating:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 24px 64px -16px rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --font-brand: "Goldplay Alt", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Concentric Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Layout Rhythm */
+  --container-max: 1280px;
+  --container-gutter: clamp(20px, 4.5vw, 56px);
+  --header-height: 72px;
+  --section-py: clamp(72px, 9vw, 132px);
+
+  /* Motion Engineering (Emil Kowalski + COM4 tokens.css) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-brand: cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  --dur-press: 130ms;
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-enter: 340ms;
+  --dur-reveal: 520ms;
+}

@@ -1,0 +1,209 @@
+.solutions-hero {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.solutions-jump {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.solutions-jump__item {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.solutions-jump__item:active {
+  transform: scale(0.98);
+}
+
+.solutions-jump__item strong {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.solutions-jump__item > span:last-child {
+  font-size: 13.5px;
+  color: var(--ink-light-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .solutions-jump__item:hover {
+    background: rgba(254, 114, 0, 0.12);
+    border-color: var(--brand-orange);
+  }
+}
+
+/* Category Header */
+.sol-category-head {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.sol-category-head__icon {
+  height: 168px;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(ellipse at 50% 65%, #ffe5cb 0%, #fff4ea 54%, #ffffff 92%);
+  border: 1px solid var(--hairline-light);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-shadow: var(--shadow-card-light);
+}
+
+.sol-category-head__icon img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.sol-category-head__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 72ch;
+}
+
+/* Solution Cards */
+.sol-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sol-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card-light);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.sol-card__link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 26px;
+}
+
+.sol-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sol-card__badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background: rgba(254, 114, 0, 0.12);
+  color: #a14504;
+}
+
+.sol-card__title {
+  color: var(--ink-dark);
+}
+
+.sol-card__desc {
+  font-size: 15px;
+  color: var(--ink-dark-secondary);
+}
+
+.sol-card__footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.sol-card__arrow {
+  color: var(--brand-orange);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sol-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-light-hover);
+  }
+
+  .sol-card:hover .sol-card__arrow {
+    transform: translateX(4px);
+  }
+}
+
+.sol-comparison-note {
+  margin-top: 24px;
+  padding: 22px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  border-left: 3px solid var(--brand-orange);
+  box-shadow: var(--shadow-card-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.sol-comparison-note p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-dark-secondary);
+  max-width: 66ch;
+}
+
+.inline-link {
+  color: var(--ink-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--brand-orange);
+}
+
+@media (max-width: 960px) {
+  .sol-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .solutions-jump,
+  .sol-category-head,
+  .sol-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sol-category-head__icon {
+    width: 120px;
+    height: 120px;
+  }
+}

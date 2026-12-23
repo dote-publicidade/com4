@@ -1,0 +1,276 @@
+/* Shared Inner Page Hero */
+.page-hero {
+  padding-top: calc(var(--header-height) + clamp(48px, 6vw, 84px));
+  padding-bottom: clamp(56px, 7vw, 96px);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.page-hero-bg {
+  background-image: linear-gradient(to right, rgb(0 0 0 / 100%) 40%, transparent), url("/com4/assets/photos/fachada-com4.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left, right center;
+  background-size: 100%, contain;
+}
+
+.page-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: end;
+}
+
+.page-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-hero__copy .lead {
+  max-width: 52ch;
+}
+
+.page-hero__media {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-card-dark);
+}
+
+.page-hero__media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Quem somos */
+.about-who {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  margin-bottom: clamp(44px, 6vw, 72px);
+}
+
+.about-who__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-who__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-photo-duo {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+}
+
+.about-photo-duo figure {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card-light);
+}
+
+.about-photo-duo img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+.about-photo-duo figcaption {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--ink-dark-secondary);
+}
+
+/* History & Timeline */
+.history-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(40px, 5vw, 60px);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.history-intro__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-block: 28px;
+}
+
+.timeline-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.timeline-list {
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: clamp(16px, 3vw, 48px);
+  padding: 26px 0;
+  border-bottom: 1px solid var(--hairline-dark);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.timeline-row__year {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand-amber);
+  padding-top: 4px;
+}
+
+.timeline-row__content h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.timeline-row__content p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-light-secondary);
+  max-width: 68ch;
+}
+
+/* Workflow 01-06 */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.workflow-card {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workflow-card__num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-orange);
+}
+
+/* CPF para CPF */
+.cpf-block {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
+}
+
+.cpf-block__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cpf-quote {
+  margin-top: 6px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--brand-orange);
+  background: var(--surface-light);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 16.5px;
+  line-height: 1.56;
+  color: var(--ink-dark);
+}
+
+.cpf-block__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.partners-grid--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* History Full Reader Page */
+.history-reader {
+  max-width: 780px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.history-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+.history-chapter:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 920px) {
+
+  .page-hero__grid,
+  .about-who,
+  .about-photo-duo,
+  .history-intro,
+  .cpf-block {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hero {
+    padding-top: calc(var(--header-height) + clamp(200px, 6vw, 300px));
+  }
+
+  .page-hero-bg {
+    background-image: linear-gradient(to top, rgb(0 0 0 / 100%) 50%, transparent), url("/com4/assets/photos/fachada-com4.jpg");
+    background-repeat: no-repeat, no-repeat;
+    background-position: bottom, top center;
+    background-size: 100%, contain;
+  }
+
+  .workflow-grid,
+  .partners-grid--three {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .timeline-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .workflow-grid,
+  .partners-grid--three {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,477 @@
+/* ==========================================================================
+   COM4 Data Center — Global Architectural Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 24px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-paper);
+  color: var(--ink-dark);
+  font-family: var(--font-brand);
+  font-size: 17px;
+  line-height: 1.56;
+  overflow-x: clip;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: rgba(254, 114, 0, 0.22);
+  color: var(--ink-dark);
+}
+
+.section-dark ::selection {
+  background: rgba(254, 114, 0, 0.36);
+  color: #ffffff;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-orange);
+  color: #111316;
+  font-weight: 600;
+  font-size: 14px;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Container */
+.container {
+  width: min(var(--container-max), calc(100% - var(--container-gutter) * 2));
+  margin-inline: auto;
+}
+
+/* Surfaces */
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section-paper {
+  background: var(--surface-paper);
+  color: var(--ink-dark);
+}
+
+.section-light {
+  background: var(--surface-light);
+  color: var(--ink-dark);
+}
+
+.section-white {
+  background: var(--surface-white);
+  color: var(--ink-dark);
+}
+
+.section-dark {
+  background: var(--surface-dark);
+  color: var(--ink-light);
+}
+
+.section-panel {
+  background: var(--surface-panel);
+  color: var(--ink-light);
+}
+
+.hairline-top {
+  border-top: 1px solid var(--hairline-light);
+}
+
+.section-dark.hairline-top,
+.section-panel.hairline-top {
+  border-top: 1px solid var(--hairline-dark);
+}
+
+/* Typography Hierarchy */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mono-label--light {
+  color: #b54d06;
+}
+
+.mono-label--dark {
+  color: var(--brand-amber);
+}
+
+.mono-label--muted {
+  color: var(--ink-dark-muted);
+}
+
+.section-dark .mono-label--muted,
+.section-panel .mono-label--muted {
+  color: var(--ink-light-muted);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  flex-shrink: 0;
+}
+
+.status-dot--live {
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.display-xl {
+  font-size: clamp(42px, 6.2vw, 86px);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+
+.display-lg {
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+
+.display-md {
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.display-sm {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+}
+
+.lead {
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.5;
+  color: var(--ink-dark-secondary);
+  text-wrap: pretty;
+}
+
+.section-dark .lead,
+.section-panel .lead {
+  color: var(--ink-light-secondary);
+}
+
+.body-copy {
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: var(--ink-dark-secondary);
+  text-wrap: pretty;
+}
+
+.section-dark .body-copy,
+.section-panel .body-copy {
+  color: var(--ink-light-secondary);
+}
+
+.accent-em {
+  font-style: normal;
+  color: var(--brand-orange);
+}
+
+.section-dark .accent-em,
+.section-panel .accent-em {
+  color: var(--brand-amber);
+}
+
+/* ==========================================================================
+   Buttons (Emil Kowalski: tactile active:scale(0.97), snappy 150-180ms)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 0 24px;
+  font-size: 15.5px;
+}
+
+.btn--sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+/* Dark ink on COM4 Orange — explicit Design System rule */
+.btn--primary {
+  background: var(--brand-orange);
+  color: #111316;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn--dark {
+  background: var(--surface-dark);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn--ghost-dark {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn--ghost-light {
+  background: transparent;
+  color: var(--ink-dark);
+  border: 1px solid rgba(20, 20, 19, 0.18);
+}
+
+.btn--link {
+  padding: 0;
+  min-height: auto;
+  color: var(--ink-dark);
+  gap: 8px;
+}
+
+.section-dark .btn--link,
+.section-panel .btn--link {
+  color: #ffffff;
+}
+
+.btn svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background: var(--brand-amber);
+  }
+
+  .btn--dark:hover {
+    background: #242422;
+  }
+
+  .btn--ghost-dark:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.34);
+  }
+
+  .btn--ghost-light:hover {
+    background: rgba(20, 20, 19, 0.05);
+    border-color: rgba(20, 20, 19, 0.34);
+  }
+
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .btn:hover .btn-arrow-ur {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ==========================================================================
+   Subtle Scroll Reveal (Restrained, once-only, compositor-only)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Architectural Grid Background Accent (Subtle technical grid)
+   ========================================================================== */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tech-grid-bg--light {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ==========================================================================
+   Toast Feedback (Bottom-right, never scale(0))
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-floating);
+  border: 1px solid rgba(254, 114, 0, 0.4);
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   Reduced Motion (Emil Kowalski: strip spatial travel, preserve gentle fade)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    transform: none;
+    transition: opacity 220ms ease;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+
+  .toast {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

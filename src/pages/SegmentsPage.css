@@ -1,0 +1,81 @@
+.segments-hero {
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.segments-jump {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segments-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.segment-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card-light);
+  padding: clamp(26px, 4vw, 42px);
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+}
+
+.segment-card__anchor {
+  position: absolute;
+  top: -96px;
+}
+
+.segment-card__left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.segment-card__right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: clamp(0px, 3vw, 32px);
+  border-left: 1px solid var(--hairline-light);
+}
+
+.segment-card__box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.segment-card__box p {
+  font-size: 14.5px;
+  line-height: 1.54;
+  color: var(--ink-dark-secondary);
+}
+
+.segment-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .segment-card {
+    grid-template-columns: 1fr;
+  }
+
+  .segment-card__right {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: 0;
+    border-top: 1px solid var(--hairline-light);
+  }
+}

@@ -1,0 +1,136 @@
+.site-footer {
+  border-top: 1px solid var(--hairline-dark);
+  padding-top: clamp(64px, 7vw, 96px);
+  padding-bottom: 36px;
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr 0.9fr 1.2fr;
+  gap: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(44px, 5vw, 64px);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.site-footer__logo {
+  height: 44px;
+  width: auto;
+  margin-bottom: 18px;
+}
+
+.site-footer__tagline {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.site-footer__sub {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-light-muted);
+  max-width: 290px;
+}
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer__link {
+  font-size: 15px;
+  color: var(--ink-light-secondary);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.site-footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14.5px;
+}
+
+.site-footer__contact dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  margin-bottom: 2px;
+}
+
+.site-footer__contact dd {
+  color: var(--ink-light-secondary);
+  line-height: 1.48;
+}
+
+.site-footer__contact a {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 26px;
+  font-size: 13.5px;
+  color: var(--ink-light-muted);
+}
+
+.site-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-footer__legal-link {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.site-footer__socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.site-footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  color: var(--ink-light-secondary);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__link:hover,
+  .site-footer__contact a:hover,
+  .site-footer__legal-link:hover,
+  .site-footer__social:hover {
+    color: var(--brand-amber);
+  }
+}
+
+@media (max-width: 1020px) {
+  .site-footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-footer__top {
+    grid-template-columns: 1fr;
+  }
+}
